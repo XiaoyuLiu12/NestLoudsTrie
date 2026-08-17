@@ -1,0 +1,161 @@
+<mxfile host="app.diagrams.net" modified="2026-06-05T00:00:00.000Z" agent="opencode" version="24.0.0">
+  <diagram name="核心数据结构" id="datastruct">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="750" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="图 x-y  NestLoudsTrie 核心数据结构及关系图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontStyle=1;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="250" y="5" width="550" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ===== t_nlt_trie (main struct, center) ===== -->
+        <mxCell id="trie-header" value="t_nlt_trie" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontStyle=1;fontSize=12;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="310" y="50" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="trie-body" value="&lt;table style=&quot;font-size:10px;font-family:Helvetica;&quot;&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_louds*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;t_rank_select&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;LOUDS拓扑位图&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_is_link*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;t_rank_select&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;链接节点标记位图&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_is_term*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;t_rank_select&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;终结节点位图&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_next_link*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint_vector&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;链接值高位数组&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_label_data*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint8[]&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;标签+核心池(连续) &lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_core_data*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint8*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;=label_data+N&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_total_states&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;size_t&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;节点总数(含根)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_core_size&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;size_t&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;核心池字节数&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_core_len_bits&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint8&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;长度编码位数&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_core_min_len&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint8&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;最小片段长(默认3)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_next_trie*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;t_nlt_trie&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;[递归] 下一嵌套层&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ m_max_strlen&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint32&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;最长输入键&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="310" y="78" width="380" height="195" as="geometry" />
+        </mxCell>
+
+        <!-- ===== t_rank_select (left) ===== -->
+        <mxCell id="rs-header" value="t_rank_select" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontStyle=1;fontSize=12;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="40" y="130" width="200" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rs-body" value="&lt;table style=&quot;font-size:10px;font-family:Helvetica;&quot;&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ lines*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;t_rs_line[]&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ sel0_cache*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint32[]&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ sel1_cache*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint32[]&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ num_bits&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;size_t&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ num_lines&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;size_t&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ max_rank0&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;size_t&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ max_rank1&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;size_t&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ has_sel0_cache&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;bool&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ is_mmap&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;bool&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="40" y="158" width="200" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ===== t_rs_line (bottom left) ===== -->
+        <mxCell id="rsl-header" value="t_rs_line  (256bit / 64B缓存行)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontStyle=1;fontSize=12;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="30" y="370" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rsl-body" value="&lt;table style=&quot;font-size:10px;font-family:Helvetica;&quot;&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;rlev1&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint32&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;块前rank1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;rlev2[4]&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint8[4]&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;字内rank1(0~64) &lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;bits[4]&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint64[4]&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;256bit载荷&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;padding[24]&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint8[24]&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;对齐填充&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="30" y="398" width="230" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: t_rank_select -> t_rs_line -->
+        <mxCell id="arr-rs-rsl" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="303" as="sourcePoint" />
+            <mxPoint x="140" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr-rs-rsl-lbl" value="1..n" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#333333;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="148" y="330" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: t_nlt_trie -> t_rank_select (m_louds) -->
+        <mxCell id="arr-trie-louds" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="100" as="sourcePoint" />
+            <mxPoint x="240" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr-trie-louds-lbl" value="m_louds" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#333333;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="260" y="86" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: t_nlt_trie -> t_rank_select (m_is_link) -->
+        <mxCell id="arr-trie-link" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="118" as="sourcePoint" />
+            <mxPoint x="240" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr-trie-link-lbl" value="m_is_link" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#333333;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="260" y="120" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: t_nlt_trie -> t_rank_select (m_is_term) -->
+        <mxCell id="arr-trie-term" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="136" as="sourcePoint" />
+            <mxPoint x="240" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr-trie-term-lbl" value="m_is_term" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#333333;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="260" y="153" as="geometry" />
+        </mxCell>
+
+        <!-- ===== t_nlt_uint_vector (right) ===== -->
+        <mxCell id="uv-header" value="t_nlt_uint_vector" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontStyle=1;fontSize=12;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="760" y="140" width="200" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="uv-body" value="&lt;table style=&quot;font-size:10px;font-family:Helvetica;&quot;&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ data*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint8*&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;位压缩缓冲&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ data_size&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;size_t&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;字节数&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ size&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;size_t&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;元素个数&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ bits_per_elem&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint8&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;每元素位宽(1~64)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ mask&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint64&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;(1&lt;&lt;bits)-1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ min_val&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;uint64&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;差分编码基值&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="760" y="168" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow: t_nlt_trie -> t_nlt_uint_vector (m_next_link) -->
+        <mxCell id="arr-trie-uv" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.5;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="140" as="sourcePoint" />
+            <mxPoint x="760" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr-trie-uv-lbl" value="m_next_link" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#333333;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="705" y="152" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Recursive self-reference: t_nlt_trie -> t_nlt_trie ===== -->
+        <mxCell id="arr-trie-self" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#FF9966;strokeWidth=2;curved=1;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="270" as="sourcePoint" />
+            <mxPoint x="690" y="490" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="720" y="330" />
+              <mxPoint x="720" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr-trie-self-lbl" value="m_next_trie&lt;br&gt;[递归嵌套]" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#FF9966;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="710" y="360" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Memory layout diagram (bottom) ===== -->
+        <mxCell id="mem-header" value="内存布局: m_label_data 连续分配" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontStyle=1;fontSize=11;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="310" y="510" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="mem-labels" value="label[0]  label[1]  label[2]  ...  label[N-1]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FF;strokeColor=#3366CC;fontSize=10;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="310" y="540" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="mem-core" value="core[0]  core[1]  core[2]  ...  core[M-1]    ← m_core_data = m_label_data + N" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8FFE8;strokeColor=#339966;fontSize=10;align=center;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="310" y="570" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="mem-legend-l" value="标签区 (N = m_total_states)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;align=left;fontColor=#3366CC;" parent="1" vertex="1">
+          <mxGeometry x="700" y="542" width="180" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="mem-legend-c" value="核心字符串池 (M = m_core_size)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;align=left;fontColor=#339966;" parent="1" vertex="1">
+          <mxGeometry x="700" y="572" width="200" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Legend ===== -->
+        <mxCell id="legend-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1;" parent="1" vertex="1">
+          <mxGeometry x="310" y="620" width="380" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="图例" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=1;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="320" y="622" width="30" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-ptr" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=1;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="645" as="sourcePoint" />
+            <mxPoint x="380" y="645" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-ptr-lbl" value="指针/引用 (1..n 基数)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="390" y="636" width="140" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-recur" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#FF9966;strokeWidth=1.5;curved=1;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="665" as="sourcePoint" />
+            <mxPoint x="380" y="665" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-recur-lbl" value="递归嵌套 (自引用)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="390" y="656" width="140" height="16" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

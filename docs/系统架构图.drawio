@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net" modified="2026-06-05T00:00:00.000Z" agent="opencode" version="24.0.0">
+  <diagram name="系统架构图" id="arch">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="650" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="图 x-y  NestLoudsTrie 系统总体架构图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontStyle=1;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="200" y="5" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ========== Layer 4: 基础数据结构层 (Bottom) ========== -->
+        <mxCell id="layer4-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="40" y="480" width="820" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="layer4-label" value="基础数据结构层" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontStyle=1;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="50" y="485" width="120" height="20" as="geometry" />
+        </mxCell>
+        <!-- Layer 4 components -->
+        <mxCell id="comp-rs" value="Rank-Select 位向量&lt;br&gt;· 256位分块，两级rank缓存&lt;br&gt;· O(1) rank / O(log n) select&lt;br&gt;· select加速采样(4096bit) " style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="60" y="510" width="360" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-iv" value="变长整数向量&lt;br&gt;· 1~64 bits/elem 差分编码&lt;br&gt;· BMI2 指令集加速提取&lt;br&gt;· 7字节安全填充" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="480" y="510" width="360" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow Layer4 -> Layer3 -->
+        <mxCell id="arr4-3" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=2;entryX=0.5;entryY=0;exitX=0.5;exitY=0;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="480" as="sourcePoint" />
+            <mxPoint x="450" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr4-3-label" value="提供 rank/select / 整数存取" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#666666;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="460" y="449" as="geometry" />
+        </mxCell>
+
+        <!-- ========== Layer 3: Trie核心数据层 ========== -->
+        <mxCell id="layer3-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="40" y="320" width="820" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="layer3-label" value="Trie 核心数据层" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontStyle=1;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="50" y="325" width="120" height="20" as="geometry" />
+        </mxCell>
+        <!-- Layer 3 components -->
+        <mxCell id="comp-louds" value="LOUDS 拓扑位图 (m_louds)&lt;br&gt;· BFS序编码，size=2N+1&lt;br&gt;· 根="10"，子节点="k个1+0"" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="60" y="350" width="230" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-label" value="标签数组 &amp; 核心池&lt;br&gt;· m_label_data 连续分配&lt;br&gt;· m_core_data 偏移指针&lt;br&gt;· 链接值低8位复写标签" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="310" y="350" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-fast" value="FastLabel 位图加速&lt;br&gt;· 大度数节点(≥36子节点)&lt;br&gt;· 256bit位图+popcount头&lt;br&gt;· O(1)子节点查找" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="560" y="350" width="280" height="45" as="geometry" />
+        </mxCell>
+        <!-- Nested trie -->
+        <mxCell id="comp-nest" value="嵌套子Trie (m_next_trie)&lt;br&gt;· link_val ≥ core_max → 下一层" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="560" y="395" width="280" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow Layer3 -> Layer2 -->
+        <mxCell id="arr3-2" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=2;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="320" as="sourcePoint" />
+            <mxPoint x="450" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr3-2-label" value="数据读写接口" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#666666;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="460" y="285" as="geometry" />
+        </mxCell>
+
+        <!-- ========== Layer 2: 构建与查询引擎层 ========== -->
+        <mxCell id="layer2-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="40" y="155" width="820" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="layer2-label" value="构建与查询引擎层" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontStyle=1;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="50" y="160" width="130" height="20" as="geometry" />
+        </mxCell>
+        <!-- Layer 2 components -->
+        <mxCell id="comp-build" value="构建引擎&lt;br&gt;· BFS双缓冲队列拓扑构建&lt;br&gt;· 四级动态片段长度判定&lt;br&gt;· 核心池3级重叠压缩&lt;br&gt;· core / nested / mixed 三种链接策略" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="60" y="185" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-query" value="查询引擎&lt;br&gt;· state_move 字符级状态转移&lt;br&gt;· match_zpath 压缩路径匹配&lt;br&gt;· lower_bound / exact_match&lt;br&gt;· dict_rank 字典序排位双射" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="500" y="185" width="340" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow Layer2 -> Layer1 -->
+        <mxCell id="arr2-1" value="" style="endArrow=blockThin;html=1;rounded=0;strokeColor=#333333;strokeWidth=2;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="155" as="sourcePoint" />
+            <mxPoint x="450" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== Layer 1: 应用接口层 (Top) ========== -->
+        <mxCell id="layer1-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=1.5;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="820" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="layer1-label" value="应用接口层 (C ABI)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontStyle=1;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="50" y="45" width="130" height="20" as="geometry" />
+        </mxCell>
+        <!-- Layer 1 components -->
+        <mxCell id="comp-fkv" value="FullKV Store&lt;br&gt;· 键值对建库/查询/迭代&lt;br&gt;· 连续值池 + Trie索引" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="60" y="70" width="350" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-ldb" value="LevelDB Block Index&lt;br&gt;· SSTable 块索引构建/查询&lt;br&gt;· 键→{offset, size} 映射" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;verticalAlign=top;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="470" y="70" width="370" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Right side flow annotation -->
+        <mxCell id="flow-arrow" value="" style="shape=flexArrow;html=1;fillColor=#999999;strokeColor=none;width=12;endSize=6;endWidth=20;align=center;" parent="1" vertex="1">
+          <mxGeometry x="880" y="55" width="10" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-label" value="调用流程" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontColor=#999999;" parent="1" vertex="1">
+          <mxGeometry x="875" y="280" width="20" height="60" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
